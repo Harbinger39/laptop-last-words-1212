@@ -14,6 +14,9 @@ if (LINE.length < 1 || LINE.length > 120) {
   throw new Error(`entry line is ${LINE.length} characters, outside the 1-120 limit`);
 }
 
+// The guard above runs before any write, so a bad edit can never leave a
+// half-written or over-long entry.txt behind; the write below is the only
+// file this program ever touches.
 const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const DEST = join(OUT_DIR, "entry.txt");
 
